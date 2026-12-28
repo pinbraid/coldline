@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coldline"
+version = "1.0.0"
+description = "Pure-stdlib read-only MCP boundary and forced-command SSH helpers"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["mcp_boundary*", "ssh_forced_command*"]
