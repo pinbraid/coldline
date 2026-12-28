@@ -30,10 +30,13 @@ Designed to prevent prompt-injection memory poisoning and accidental write blast
 | `mcp_boundary/ssh_bridge.py` | Credential-free SSH stdio wrapper stripping sensitive env vars before spawning remote MCP server |
 | `mcp_boundary/migrate.py` | Schema migration utility preserving existing index state |
 | `ssh_forced_command/{ro,rw}_helper.py` | Standalone forced-command SSH workspace helpers using `dir_fd` + `O_NOFOLLOW` descriptor walks and secret-marker write blocking |
+| `examples/bootstrap/` | Compact Layer-1 bootstrap index (`<500` tokens) and reference docs loaded on demand |
 | `scripts/generate_benchmarks.py` | Runs tests + synthetic FTS5 benchmarks and writes `BENCHMARKS.md` (`--check` for CI) |
 | `scripts/opsec_check.py` | Fails CI if private hostnames, domains, IPs, emails, keys, or hashes appear in the tree |
 
 ## Quick Verification
+
+Requires **Python 3.11+** (standard library only, zero external runtime dependencies).
 
 ```bash
 python3 -B -m unittest discover -s tests -p 'test_*.py' -v
